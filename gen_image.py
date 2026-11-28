@@ -60,8 +60,8 @@ STATS = [
 ]
 
 CARDS = [
-    ("YEMEN", "Mocha power station hit in coalition strikes",
-     "Houthis report the Red Sea port ablaze; the government says it struck Taiz."),
+    ("YEMEN", "Mocha power station ablaze",
+     "Houthis blame coalition strikes; 15 wounded in a strike on Sanaa."),
     ("GAZA", "Two MSF guards killed at a clinic",
      "MSF calls it a direct attack; Israel says the men were Hamas fighters."),
     ("SPAIN", "Spain votes tomorrow, with Vox at the door",
@@ -72,12 +72,12 @@ CARDS = [
      "Virginia joins New Jersey and New York; Pennsylvania still has the most outages."),
     ("SUDAN", "Army retakes Maqanza in Blue Nile",
      "Clashes with the Rapid Support Forces as refugees cross into South Sudan."),
-    ("ETHIOPIA", "Federal and Tigrayan forces fight near Eritrea",
-     "Both sides report fighting along the northern border, close to Eritrea."),
+    ("ETHIOPIA", "Fighting flares at Badme",
+     "Federal troops take Gual Gemhalo; Eritrea tells the UN Ethiopia threatens Assab."),
     ("CHINA", "Death sentence for a former governor",
      "Lan Tianli of Guangxi took 587 million yuan and gets a two-year reprieve."),
-    ("AUSTRALIA", "Coalition poised to take Victoria",
-     "Labor, twelve years in power, faces defeat in the state election."),
+    ("AUSTRALIA", "Coalition takes Victoria, projections say",
+     "62 of 88 seats with 23% counted; One Nation takes 19.8% of first preferences."),
 ]
 
 ALSO = [
@@ -88,9 +88,8 @@ ALSO = [
     "GULF OF OMAN \u00b7 US forces disable a bulk carrier accused of running the blockade",
     "TECH \u00b7 42 attorneys general move to block the Character.AI sale",
     "CANADA \u00b7 the Supreme Court upholds most of Quebec's secularism law",
-    "MARKETS \u00b7 chips lift the Nasdaq 1.1%; Nvidia slips on Blackwell chips seen in Shanghai",
-    "NAMIBIA \u00b7 $2.9bn of rail planned to Walvis Bay",
-    "SPORT \u00b7 Marc M\u00e1rquez retires after an eighth title; Anita DeFrantz of the IOC dies at 74",
+    "MARKETS \u00b7 chips lift the Nasdaq 1.1%; Nvidia slips on Blackwell in Shanghai",
+    "SPORT \u00b7 Marc M\u00e1rquez retires; Anita DeFrantz of the IOC dies at 74",
 ]
 
 LEFT_OUT = (
@@ -168,7 +167,7 @@ def build():
     y = 22
     f_kick = font(SANS_BOLD, 14)
     d.text((margin, y), "WORLD NEWS \u00b7 ONE PAGE", font=f_kick, fill=RED)
-    right = "SATURDAY \u00b7 CUT-OFF 20:00 UTC \u00b7 20 STORIES \u00b7 5 REGIONS"
+    right = "SATURDAY \u00b7 CUT-OFF 20:00 UTC \u00b7 19 STORIES \u00b7 5 REGIONS"
     d.text((SIDE - margin - d.textlength(right, font=f_kick), y), right, font=f_kick, fill=MUTED)
     y += 22
     rule(d, margin, y, SIDE - margin, y, INK, 3)
@@ -176,7 +175,7 @@ def build():
 
     f_date = font(SERIF_BOLD, 88)
     d.text((margin - 3, y), "28 NOV 2026", font=f_date, fill=INK)
-    y += line_height(d, f_date) + 20
+    y += line_height(d, f_date) + 18
     rule(d, margin, y, SIDE - margin, y, RED, 2)
     y += 9
     f_sub = fit_font(d, "The world on Saturday: war in the Gulf, a storm's aftermath, a continent voting",
@@ -232,10 +231,10 @@ def build():
     y = max(body_y, sy) + 8
     rule(d, margin, y, SIDE - margin, y, INK, 2)
     print("lead ->", y)
-    y += 11
+    y += 10
 
     # ---- strip of the day's numbers
-    f_stat_n = font(SERIF_BOLD, 30)
+    f_stat_n = font(SERIF_BOLD, 33)
     f_stat_l = font(SANS, 11)
     tile_w = (inner - 5 * 8) / 6
     num_lh = line_height(d, f_stat_n)
@@ -250,14 +249,14 @@ def build():
         for line in labels[i]:
             d.text((tx + 8, ly), line, font=f_stat_l, fill=MUTED)
             ly += lab_lh
-    y += tile_h + 12
+    y += tile_h + 11
     rule(d, margin, y, SIDE - margin, y, INK, 2)
     print("stats ->", y)
     y += 11
 
     # ---- twelve story cards, three across
     f_card_tag = font(SANS_BOLD, 11)
-    f_card_head = font(SANS_BOLD, 20)
+    f_card_head = font(SANS_BOLD, 22)
     f_card_body = font(SANS, 13)
     cols = 3
     card_w = (inner - (cols - 1) * col_gap) / cols
@@ -276,7 +275,7 @@ def build():
                 ty += head_lh
             ty += 2
             draw_lines(d, cx, ty, fit_lines(d, detail, f_card_body, card_w, 2), f_card_body, MUTED, 16)
-        cy += 15 + 2 * head_lh + 2 + 2 * 16 + 7
+        cy += 15 + 2 * head_lh + 2 + 2 * 16 + 6
     y = cy - 2
     rule(d, margin, y, SIDE - margin, y, INK, 2)
     print("cards ->", y)
@@ -286,7 +285,7 @@ def build():
     f_also = font(SANS, 12)
     d.text((margin, y), "ALSO ON THE DAY", font=font(SANS_BOLD, 11), fill=RED)
     y += 15
-    y = draw_lines(d, margin, y, wrap(d, "  \u00b7  ".join(ALSO), f_also, inner), f_also, INK, 13)
+    y = draw_lines(d, margin, y, wrap(d, "  \u00b7  ".join(ALSO), f_also, inner), f_also, INK, 12)
     print("also ->", y)
     y += 0
 
@@ -294,7 +293,7 @@ def build():
     f_note = font(SERIF, 12)
     f_src = font(SANS, 10)
     sunk = draw_lines  # keep the note and the sources from touching
-    box_top = SIDE - margin - 58
+    box_top = SIDE - margin - 54
     d.rectangle([margin, box_top, SIDE - margin, SIDE - margin], outline=RULE, width=1)
     note_end = sunk(d, margin + 10, box_top + 7,
                     wrap(d, LEFT_OUT, f_note, inner - 20), f_note, MUTED, 14)
